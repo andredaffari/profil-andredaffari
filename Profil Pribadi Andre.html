@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Andre</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(135deg, #2b2f3a, #55667c);
+      color: #222;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 40px 10px;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 750px;
+      background: linear-gradient(180deg, #f7f7f7, #eaeaea);
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+      overflow: hidden;
+      animation: fadeIn 1.2s ease-in-out;
+      transition: transform 0.3s ease;
+    }
+
+    .container:hover {
+      transform: translateY(-4px);
+    }
+
+    .header {
+      background: linear-gradient(135deg, #2f3b4f, #4e6a89);
+      color: white;
+      padding: 60px 20px 100px;
+      text-align: center;
+      position: relative;
+    }
+
+    .header h2 {
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+
+    .header img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #d9d9d9;
+      position: absolute;
+      left: 50%;
+      bottom: -70px;
+      transform: translateX(-50%);
+      background-color: #fff;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .header img:hover {
+      transform: translateX(-50%) scale(1.05);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .content {
+      text-align: center;
+      padding: 100px 30px 40px 30px;
+    }
+
+    .content h1 {
+      font-size: 30px;
+      color: #2e3a4b;
+      margin-bottom: 8px;
+    }
+
+    .content h3 {
+      font-weight: 500;
+      color: #61728a;
+      margin-bottom: 25px;
+    }
+
+    /* === BAGIAN UMUM === */
+    .section {
+      background: #f0f1f3;
+      border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 35px;
+      box-shadow: inset 0 3px 6px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+
+    .section h3 {
+      color: #34495e;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .section p {
+      font-size: 15.5px;
+      color: #333;
+      line-height: 1.9;
+      text-align: justify;
+    }
+
+    /* === HOBI === */
+    .hobi-list {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .hobi-item {
+      background: linear-gradient(135deg, #cfd2d6, #b9bec3);
+      color: #222;
+      padding: 10px 25px;
+      border-radius: 30px;
+      box-shadow: 2px 3px 8px rgba(0,0,0,0.15);
+      transition: all 0.3s ease;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .hobi-item:hover {
+      background: linear-gradient(135deg, #ffffff, #dcdfe2);
+      transform: translateY(-4px);
+      box-shadow: 3px 5px 10px rgba(0,0,0,0.25);
+    }
+
+    /* === TABEL PENDIDIKAN === */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      font-size: 15px;
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ccc;
+    }
+
+    th {
+      background: linear-gradient(135deg, #4e6a89, #6c849f);
+      color: white;
+      letter-spacing: 0.5px;
+    }
+
+    tr:hover {
+      background-color: #e7ebf0;
+      transition: 0.3s;
+    }
+
+    /* === INFO KONTAK === */
+    .info-box {
+      background: #f0f0f0;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: inset 0 3px 8px rgba(0,0,0,0.1);
+    }
+
+    .info-box h4 {
+      color: #374456;
+      margin-bottom: 10px;
+    }
+
+    .info-box p {
+      font-size: 15px;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    /* === FORM === */
+    .form-section button {
+      display: block;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #4e6a89, #5b89b0);
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .form-section button:hover {
+      background: linear-gradient(135deg, #ffffff, #dce3e9);
+      color: #2e3a4b;
+      box-shadow: 4px 6px 15px rgba(0,0,0,0.25);
+      transform: translateY(-2px);
+    }
+
+    /* === SOSIAL MEDIA === */
+    .social-media {
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    .social-media a {
+      text-decoration: none;
+      display: inline-block;
+      background: linear-gradient(135deg, #4e6a89, #5b89b0);
+      color: white;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      box-shadow: 2px 4px 10px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .social-media a:hover {
+      background: linear-gradient(135deg, #ffffff, #dce3e9);
+      color: #2e3a4b;
+      transform: translateY(-3px);
+      box-shadow: 4px 6px 15px rgba(0,0,0,0.25);
+    }
+
+    footer {
+      text-align: center;
+      background: #f3f3f3;
+      padding: 20px;
+      color: #666;
+      font-size: 14px;
+      border-top: 1px solid #ccc;
+      letter-spacing: 0.5px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* === POPUP FOTO HOBI === */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .popup-content {
+      background: #fff;
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      animation: zoomIn 0.3s ease;
+    }
+
+    .popup-content img {
+      max-width: 100%;
+      width: 400px;
+      border-radius: 15px;
+    }
+
+    .close-btn {
+      margin-top: 15px;
+      padding: 8px 18px;
+      background: #4e6a89;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .close-btn:hover {
+      background: #2f3b4f;
+    }
+
+    /* === POPUP FORM === */
+    .popup-form {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .popup-form-content {
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      text-align: left;
+      width: 90%;
+      max-width: 400px;
+      animation: zoomIn 0.3s ease;
+    }
+
+    .popup-form-content h3 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #2e3a4b;
+    }
+
+    .popup-form-content input,
+    .popup-form-content textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      font-size: 15px;
+    }
+
+    .popup-form-content button {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, #4e6a89, #5b89b0);
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 25px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .popup-form-content button:hover {
+      background: linear-gradient(135deg, #ffffff, #dce3e9);
+      color: #2e3a4b;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* === TAMBAHAN CSS (DITAMBAHKAN TANPA MENGHAPUS APAPUN) ===
+       Menempatkan tombol "Tutup" di tengah bawah popup hobi.
+       Ini ditambahkan di paling bawah style untuk tidak mengubah kode asli. */
+    .popup-content {
+      position: relative;
+    }
+
+    .close-btn {
+      position: absolute;
+      bottom: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      margin-top: 0;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h2>Profil Pribadi</h2>
+      <img src="Gambar WhatsApp 2025-10-22 pukul 00.10.04_0d057712.jpg" alt="Foto Andre">
+    </div>
+
+    <div class="content">
+      <h1>Andre Daffari Sinaga</h1>
+      <h3>Mahasiswa & Penggemar Teknologi</h3>
+
+      <!-- Tentang Saya -->
+      <div class="section">
+        <h3>Tentang Saya</h3>
+        <p>
+          Saya adalah seseorang yang memiliki semangat tinggi dalam dunia teknologi dan pengembangan perangkat lunak. 
+          Sejak sekolah menengah, saya sudah tertarik dengan komputer dan dunia pemrograman. 
+          Saya percaya bahwa teknologi adalah alat untuk menciptakan perubahan positif di masyarakat.
+          <br><br>
+          Selain aktif belajar pemrograman, saya juga senang berolahraga dan mengeksplor hal baru. 
+          Dua hobi utama saya adalah <strong>gaming</strong> dan <strong>coding</strong> — keduanya membantu menjaga keseimbangan antara fokus dan kesenangan.
+        </p>
+      </div>
+
+      <!-- Hobi -->
+      <div class="section">
+        <h3>Hobi Saya</h3>
+        <div class="hobi-list">
+          <div class="hobi-item" onclick="showPopup('badminton.jpeg')">🏸 Badminton</div>
+          <div class="hobi-item" onclick="showPopup('bl.jpeg')">🎱 Billiard</div>
+          <div class="hobi-item" onclick="showPopup('coding.jpeg')">💻 Coding</div>
+          <div class="hobi-item" onclick="showPopup('ml.jpeg')">🎮 Gaming</div>
+        </div>
+      </div>
+
+      <!-- Pendidikan -->
+      <div class="section">
+        <h3>Riwayat Pendidikan</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Tahun</th>
+              <th>Jenjang</th>
+              <th>Nama Sekolah</th>
+              <th>Keterangan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>2018 - 2021</td><td>SMP</td><td>MTS Proyek Kandepag</td><td>Lulus dengan nilai memuaskan</td></tr>
+            <tr><td>2021 - 2024</td><td>SMA</td><td>MAPN 4 Medan</td><td>Jurusan IPA</td></tr>
+            <tr><td>2024 - Sekarang</td><td>Perguruan Tinggi</td><td>Universitas Muhammadiyah Sumatera Utara</td><td>Teknologi Informasi</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Lokasi dan Kontak -->
+      <div class="section info-box">
+        <h3>Informasi Kontak</h3>
+        <h4>📍 Lokasi:</h4>
+        <p>Medan, Indonesia</p>
+        <h4>📧 Email:</h4>
+        <p>andredaffari1805@gmail.com</p>
+        <h4>📱 WhatsApp:</h4>
+        <p><a href="https://wa.me/6285767558239" target="_blank" style="text-decoration:none; color:#2e3a4b; font-weight:600;">+62 857-6755-8239</a></p>
+      </div>
+
+      <!-- Tombol Hubungi -->
+      <div class="section form-section">
+        <h3>Hubungi Saya</h3>
+        <button onclick="openForm()">Hubungi Saya</button>
+      </div>
+
+      <!-- Sosial Media -->
+      <div class="social-media">
+        <a href="https://www.instagram.com/daffsinn_" target="_blank">
+          🌐 <span>Ikuti saya di Instagram</span>
+        </a>
+      </div>
+    </div>
+
+    <footer>
+      © 2025 Andre Daffari Sinaga | Dibuat dengan 💙 oleh <a href="#">Daffa</a>
+    </footer>
+  </div>
+
+  <!-- Popup Foto Hobi -->
+  <div id="popup" class="popup">
+    <div class="popup-content">
+      <img id="popup-img" src="" alt="Foto Hobi">
+      <button class="close-btn" onclick="closePopup()">Tutup</button>
+    </div>
+  </div>
+
+  <!-- Popup Form Hubungi Saya -->
+  <div id="popupForm" class="popup-form">
+    <div class="popup-form-content">
+      <h3>Hubungi Andre</h3>
+      <input type="text" id="nama" placeholder="Masukkan nama Anda" required>
+      <input type="email" id="email" placeholder="Masukkan email Anda" required>
+      <textarea id="pesan" rows="4" placeholder="Tulis pesan Anda..." required></textarea>
+      <button onclick="closeForm()">Kirim Pesan</button>
+    </div>
+  </div>
+
+  <script>
+    // === Popup Hobi ===
+    function showPopup(imgSrc) {
+      document.getElementById("popup-img").src = imgSrc;
+      document.getElementById("popup").style.display = "flex";
+    }
+
+    function closePopup() {
+      document.getElementById("popup").style.display = "none";
+    }
+
+    window.onclick = function(e) {
+      const popup = document.getElementById("popup");
+      const form = document.getElementById("popupForm");
+      if (e.target === popup) popup.style.display = "none";
+      if (e.target === form) form.style.display = "none";
+    }
+
+    // === Popup Form Hubungi Saya ===
+    function openForm() {
+      document.getElementById("popupForm").style.display = "flex";
+    }
+
+    function closeForm() {
+      document.getElementById("popupForm").style.display = "none";
+      alert("Pesan telah dikirim! (simulasi)");
+    }
+  </script>
+</body>
+</html>
